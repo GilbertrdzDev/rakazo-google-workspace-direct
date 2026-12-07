@@ -27,7 +27,7 @@ See [Rakazo plugin format](https://github.com/elie222/rakazo/blob/v0.20.0/docs/b
 
 ## Gmail and Google Calendar
 
-Version 1.1.0 includes both services in the main plugin. For an existing 1.0.0 installation that should remain untouched, use the optional [Mail & Calendar companion](https://github.com/GilbertrdzDev/rakazo-google-workspace-direct/tree/main/mail-calendar) as a separate plugin folder, without reinstalling the existing Sheets, Docs, and Drive connectors. Rakazo pins installed plugins to a commit.
+All five services are included in Google Workspace Direct. Rakazo pins installed plugins to a commit. To upgrade from an older version, uninstall and reinstall from the repository root, then reconfigure OAuth and restore bot assignments.
 
 Enable the Gmail API, Google Calendar API, and their MCP services in the registered Google Cloud project. Configure Google OAuth in Rakazo for each new connector and authorize from the web app using the exact callback Rakazo displays. Keep the client secret out of Git.
 
