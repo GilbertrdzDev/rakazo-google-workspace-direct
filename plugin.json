@@ -2,5 +2,16 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "google-workspace-direct",
   "version": "1.1.0",
-  "description": "Connect directly to the official Google Sheets, Docs, Drive, Gmail, and Calendar MCP servers using your own Google OAuth client."
+  "description": "Connect directly to the official Google Sheets, Docs, Drive, Gmail, and Calendar MCP servers using your own Google OAuth client.",
+  "repository": "https://github.com/GilbertrdzDev/rakazo-google-workspace-direct",
+  "keywords": [
+    "rakazo",
+    "mcp",
+    "google-workspace",
+    "gmail",
+    "google-calendar",
+    "google-docs",
+    "google-drive",
+    "google-sheets"
+  ]
 }
