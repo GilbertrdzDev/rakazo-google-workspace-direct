@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "google-mail-calendar-direct",
+  "version": "1.0.0",
+  "description": "Connect Gmail and Google Calendar through Google's official MCP servers and your own OAuth client."
+}
