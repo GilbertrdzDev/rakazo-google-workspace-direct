@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "google-workspace-direct",
+  "version": "1.0.0",
+  "description": "Connect directly to the official Google Sheets, Docs, and Drive MCP servers using your own Google OAuth client."
+}
