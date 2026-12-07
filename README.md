@@ -1,5 +1,19 @@
 # Google Workspace Direct for Rakazo
 
+<img src="./assets/workspace.svg" alt="Google Workspace" width="220">
+
+| Service | Google product icon |
+| --- | --- |
+| Google Sheets | <img src="./assets/sheets.svg" alt="Sheets" width="24"> |
+| Google Docs | <img src="./assets/docs.svg" alt="Docs" width="24"> |
+| Google Drive | <img src="./assets/drive.svg" alt="Drive" width="24"> |
+| Gmail | <img src="./assets/gmail.svg" alt="Gmail" width="24"> |
+| Google Calendar | <img src="./assets/calendar.svg" alt="Calendar" width="24"> |
+
+Independent plugin, not endorsed by Google. The unmodified product artwork identifies the connected Google services and is sourced from the [Google Workspace brand guide](https://knowledge.workspace.google.com/admin/getting-started/brand-your-internal-communications-with-google-workspace).
+
+Rakazo 0.20.0 does not import custom icons from Agent Plugins manifests or MCP server entries. These assets appear in this README and can be referenced separately as artwork where the Rakazo marketplace supports it.
+
 Connect **Google Sheets, Docs, Drive, Gmail, and Google Calendar** to Rakazo using Google's official MCP endpoints. No Composio, API key, custom service, or Rakazo patch is required.
 
 ## Install and authorize
