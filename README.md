@@ -12,22 +12,25 @@
 
 Independent plugin, not endorsed by Google. The unmodified product artwork identifies the connected Google services and is sourced from the [Google Workspace brand guide](https://knowledge.workspace.google.com/admin/getting-started/brand-your-internal-communications-with-google-workspace).
 
-The six SVG logos in `assets/` appear in this README. In Rakazo 0.20.0, **Connect apps** shows no custom logos for plugins imported from GitHub.
+The six SVG logos in `assets/` appear in this README. In Rakazo 0.20.0 and 0.21.0, **Connect apps** does not load custom SVG logos for plugins imported from GitHub.
 
 Connect **Google Sheets, Docs, Drive, Gmail, and Google Calendar** to Rakazo using Google's official MCP endpoints. No Composio, API key, custom service, or Rakazo patch is required.
 
-## Install and authorize in Rakazo 0.20.0
+## Install and authorize
 
-1. In Rakazo, open **Connect apps → Add custom → From GitHub** and preview the published plugin folder. Check that exactly five servers are listed and none are skipped.
-2. From **Manage MCP servers**, open each server's **Advanced** settings. Enter the registered Google Web OAuth client ID and secret there only. The registration needs **Use this client for an AI-powered agent** and the exact redirect URI shown by Rakazo. Do not add credentials or private URLs to this repository.
-3. Limit bot assignments before authenticating. Select **Sign in** for each server and approve only the scopes needed. Start with a disposable, app-authorized file and use file-level access where supported. Do not grant full Drive access just to test.
-4. Verify a read and a deliberate write on the disposable file, confirm token refresh, and check that unassigned bots cannot access the tools. Do not migrate an existing workflow until the checks pass.
+### Rakazo v0.21.0+ (recommended)
 
-See [Rakazo plugin format](https://github.com/elie222/rakazo/blob/v0.20.0/docs/build-a-plugin.md) and [Google Workspace MCP configuration](https://developers.google.com/workspace/guides/configure-mcp-servers).
+#### 1. Set up the shared OAuth client once
 
-## Shared OAuth client in the next Rakazo release
+Shared MCP OAuth clients are available starting in Rakazo v0.21.0. See [Rakazo PR #6365](https://github.com/elie222/rakazo/pull/6365).
 
-The next Rakazo release is expected to include deployment-wide OAuth defaults from [Rakazo PR #6365](https://github.com/elie222/rakazo/pull/6365). Once you upgrade to a release that includes it, open **Admin → Server defaults → MCP OAuth clients** and add one Google OAuth client. Enter `https://accounts.google.com` as the issuer, enter the client credentials, and allow the five HTTPS origins shown below. Register the Rakazo web callback (`<your Rakazo web origin>/mcp/oauth/callback`) on the Google OAuth client.
+In Rakazo 0.21.0, open the Admin panel directly in your browser at `<your Rakazo web origin>/admin/defaults`. Under **Admin → Server defaults → MCP OAuth clients**, add one Google OAuth client with these values.
+
+- **Authorization server / issuer** — `https://accounts.google.com`
+- **MCP servers that use it** — `https://sheetsmcp.googleapis.com`, `https://docsmcp.googleapis.com`, `https://drivemcp.googleapis.com`, `https://gmailmcp.googleapis.com`, and `https://calendarmcp.googleapis.com`
+- **Client ID** and **Client secret** — Use the Web OAuth client registered in Google Cloud with **Use this client for an AI-powered agent** enabled and `<your Rakazo web origin>/mcp/oauth/callback` as the redirect URI. Keep credentials and private URLs out of this repository.
+
+Rakazo stores the shared client as a server setting, so it survives plugin reinstallation.
 
 For self-hosted Rakazo, set `MCP_OAUTH_DEFAULT_CLIENTS` on the API and worker as a fallback when no clients are saved in Admin settings. Use the following JSON as its value.
 
@@ -47,15 +50,29 @@ For self-hosted Rakazo, set `MCP_OAUTH_DEFAULT_CLIENTS` on the API and worker as
 }
 ```
 
-The shared client is a server setting and survives plugin reinstallation. Select **Sign in** for each connector you want to use. Google may still ask for consent per service.
+#### 2. Install the plugin from GitHub
+
+Open **Connect apps → Add custom → From GitHub** and preview the repository root. Confirm that all five servers appear and none are skipped, then install the plugin.
+
+#### 3. Authorize and verify with least privilege
+
+1. Limit bot assignments before authenticating. Use **Tool permissions** (`Default`, `Allow`, `Ask`, `Block`) when you need per-tool restrictions.
+2. Select **Sign in** on each connector. Rakazo uses the shared client credentials for all five connectors. Google may still ask for consent per service. Approve only the scopes you need.
+3. Start with read-only checks. List Gmail messages, upcoming Calendar events, and Drive files you own. Read one Google Doc and one Google Sheet you own before expanding permissions or migrating workflows.
+
+### Rakazo 0.20.0 (legacy per-connector OAuth)
+
+After importing the plugin, open **Manage MCP servers → Advanced** for each server and enter the registered Google Web OAuth client ID and secret. Register the client with **Use this client for an AI-powered agent** enabled and the exact redirect URI shown by Rakazo. Re-enter these settings for each connector if you reinstall the plugin.
+
+See [Rakazo plugin format](https://github.com/elie222/rakazo/blob/v0.21.0/docs/build-a-plugin.md) and [Google Workspace MCP configuration](https://developers.google.com/workspace/guides/configure-mcp-servers).
 
 ## Windows desktop sign-in workaround
 
-Open the same Rakazo deployment in your browser and select **Sign in** for the connector there. Complete Google consent in Rakazo web so Rakazo stores the token on the server. The Windows desktop app can then use that connection when signed in to the same Rakazo account.
+If sign-in stalls in the Windows desktop app, open the same Rakazo deployment in your browser and select **Sign in** for the connector there. Complete Google consent in Rakazo web so Rakazo stores the token on the server. The Windows desktop app can then use that connection when signed in to the same Rakazo account.
 
 ## Gmail and Google Calendar
 
-Rakazo pins installed plugins to a commit. To upgrade from an older version, uninstall and reinstall from the repository root, then restore bot assignments and any per-connector OAuth settings.
+Rakazo pins installed plugins to a commit. To upgrade an older plugin installation, uninstall and reinstall from the repository root, then restore bot assignments and any applicable per-connector OAuth settings from Rakazo 0.20.0. In Rakazo v0.21.0+, the shared OAuth client saved in Admin survives reinstallation.
 
 Enable the Gmail API, Google Calendar API, and their MCP services in the registered Google Cloud project. Use the exact web callback Rakazo displays when registering Google OAuth.
 
